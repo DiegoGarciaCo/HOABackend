@@ -1,0 +1,5 @@
+# env file
+.env
+
+# service account key
+serviceAccountKey.json
