@@ -41,4 +41,3 @@ jobs:
             --allow-unauthenticated \
             --project creekside-webpage \
             --max-instances=4 \
-            --set-env-vars "DATABASE_URL=${{ secrets.DATABASE_URL }},TOKEN_SECRET=${{ secrets.TOKEN_SECRET }},SERVICE_ACCOUNT_KEY=${{ secrets.SERVICE_ACCOUNT_KEY }}"
