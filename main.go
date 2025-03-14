@@ -2,7 +2,6 @@ package main
 
 import (
 	"database/sql"
-	"fmt"
 	"log"
 	"net/http"
 	"os"
@@ -36,14 +35,8 @@ func main() {
 	if secret == "" {
 		log.Fatal("Token_secret not set")
 	}
-	authToken := os.Getenv("TURSO_AUTH_TOKEN")
-	if authToken == "" {
-		log.Fatal("Auth_token not set")
-	}
 
-	url := fmt.Sprintf("%s?authToken=%s", dbURL, authToken)
-
-	tursoDB, err := sql.Open("libsql", url)
+	tursoDB, err := sql.Open("libsql", dbURL)
 	if err != nil {
 		log.Fatal("Could not connect to database")
 	}
