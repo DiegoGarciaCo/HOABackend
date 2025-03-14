@@ -34,11 +34,11 @@ jobs:
         run: gcloud builds submit --tag us-east5-docker.pkg.dev/creekside-webpage/webpage-api/api:latest
 
       - name: Deploy to Cloud Run
-  run: |
-    gcloud run deploy notely \
-      --image us-east5-docker.pkg.dev/creekside-webpage/webpage-api/api:latest \
-      --region us-east5 \
-      --allow-unauthenticated \
-      --project creekside-webpage \
-      --max-instances=4 \
-      --set-env-vars "DATABASE_URL=${{ secrets.DATABASE_URL }},TOKEN_SECRET=${{ secrets.TOKEN_SECRET }},SERVICE_ACCOUNT_KEY=${{ secrets.SERVICE_ACCOUNT_KEY }}"
+        run: |
+          gcloud run deploy api \
+            --image us-east5-docker.pkg.dev/creekside-webpage/webpage-api/api:latest \
+            --region us-east5 \
+            --allow-unauthenticated \
+            --project creekside-webpage \
+            --max-instances=4 \
+            --set-env-vars "DATABASE_URL=${{ secrets.DATABASE_URL }},TOKEN_SECRET=${{ secrets.TOKEN_SECRET }},SERVICE_ACCOUNT_KEY=${{ secrets.SERVICE_ACCOUNT_KEY }}"
