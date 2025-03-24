@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/DiegoGarciaCo/homeOwnersApi/internal/database"
+	"github.com/joho/godotenv"
 	"github.com/rs/cors"
 	_ "github.com/tursodatabase/libsql-client-go/libsql"
 	"google.golang.org/api/drive/v3"
@@ -21,6 +22,10 @@ type apiCfg struct {
 }
 
 func main() {
+    err := godotenv.Load()
+    if err != nil {
+        log.Fatal("could not load env")
+    }
 	port := os.Getenv("PORT")
 	if port == "" {
 		log.Fatal("Port not set")
