@@ -56,7 +56,7 @@ func main() {
 	}
 
 	corsHandler := cors.New(cors.Options{
-		AllowedOrigins: []string{"*"},
+		AllowedOrigins: []string{"https://frontend-536506801380.us-central1.run.app"},
 		AllowedMethods: []string{"GET", "POST", "PUT"},
 		AllowedHeaders: []string{"Content-Type", "Authorization"},
 	})
@@ -82,5 +82,4 @@ func main() {
 	log.Printf("Starting server on port %s...", cfg.port)
 
 	log.Fatal(srv.ListenAndServe())
-
 }
